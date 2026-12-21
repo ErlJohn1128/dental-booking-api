@@ -12,7 +12,7 @@ class AdminUserMiddleware
     {
         $user = $request->user('sanctum');
 
-        if (!$user?->is_admin) {
+        if (! $user?->is_admin) {
             abort(404);
         }
 

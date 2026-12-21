@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('date')->unique();
             $table->boolean('open_morning')->default(false);
             $table->boolean('open_afternoon')->default(false);
-            
+
             $table->timestamps();
         });
     }

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Models\BlockedDate;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -99,7 +99,7 @@ class BlockedDateApiTest extends TestCase
         $secondResponse = $this->actingAs($admin)
             ->postJson('/api/blocked-dates', [
                 'date' => '2026-12-21',
-                'open_morning' => true
+                'open_morning' => true,
             ]);
 
         $secondResponse->assertStatus(201);
@@ -143,7 +143,7 @@ class BlockedDateApiTest extends TestCase
             'date' => '12-2026-20',
         ]);
     }
-    
+
     public function test_admin_cannot_create_existing_blocked_date()
     {
         $admin = $this->createAdmin();
@@ -163,13 +163,13 @@ class BlockedDateApiTest extends TestCase
         $secondResponse = $this->actingAs($admin)
             ->postJson('/api/blocked-dates', [
                 'date' => '2026-12-20',
-                'open_morning' => false
+                'open_morning' => false,
             ]);
 
         $secondResponse->assertUnprocessable();
         $this->assertDatabaseMissing('blocked_dates', [
             'date' => '2026-12-20',
-            'open_morning' => false
+            'open_morning' => false,
         ]);
     }
 
@@ -248,36 +248,35 @@ class BlockedDateApiTest extends TestCase
     /**
      * Testcases for [ PATCH '/api/blocked-dates/{blockedDate}' -> ADMIN update() ]
      */
-
     public function test_admin_can_update_blocked_date()
     {
         $admin = $this->createAdmin();
 
         $blockedDate = BlockedDate::create([
             'date' => '2026-12-20',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         $this->assertDatabaseHas('blocked_dates', [
             'date' => '2026-12-20',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         $response = $this->actingAs($admin)
             ->patchJson("/api/blocked-dates/{$blockedDate->id}", [
                 'date' => '2026-12-20',
-                'open_morning' => false
+                'open_morning' => false,
             ]);
 
         $this->assertDatabaseMissing('blocked_dates', [
             'date' => '2026-12-20',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         $this->assertDatabaseHas('blocked_dates', [
             'date' => '2026-12-20',
-            'open_morning' => false
-        ]);        
+            'open_morning' => false,
+        ]);
     }
 
     public function test_admin_cannot_update_date_with_invalid_data()
@@ -286,35 +285,35 @@ class BlockedDateApiTest extends TestCase
 
         $blockedDateOne = BlockedDate::create([
             'date' => '2026-12-20',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         $blockedDateTwo = BlockedDate::create([
             'date' => '2026-12-21',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         $this->assertDatabaseHas('blocked_dates', [
             'date' => '2026-12-20',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         $this->assertDatabaseHas('blocked_dates', [
             'date' => '2026-12-21',
-            'open_morning' => true
+            'open_morning' => true,
         ]);
 
         // Update as an Existing blocked date
         $firstResponse = $this->actingAs($admin)
             ->patchJson("/api/blocked-dates/{$blockedDateOne->id}", [
                 'date' => '2026-12-21',
-                'open_morning' => false
+                'open_morning' => false,
             ]);
 
-        $firstResponse->assertUnprocessable();  
+        $firstResponse->assertUnprocessable();
         $this->assertDatabaseMissing('blocked_dates', [
             'date' => '2026-12-21',
-            'open_morning' => false
+            'open_morning' => false,
         ]);
 
         // Update a blocked date with invalid data
@@ -322,17 +321,17 @@ class BlockedDateApiTest extends TestCase
             ->patchJson("/api/blocked-dates/{$blockedDateOne->id}", [
                 'date' => '2026-12-22',
                 'open_morning' => true,
-                'open_afternoon' => true
+                'open_afternoon' => true,
             ]);
 
         $secondResponse->assertUnprocessable();
         $this->assertDatabaseMissing('blocked_dates', [
             'date' => '2026-12-22',
             'open_morning' => true,
-            'open_afternoon' => true
+            'open_afternoon' => true,
         ]);
     }
- 
+
     public function test_user_cannot_access_update_blocked_date_route()
     {
         $user = $this->createUser();

@@ -1,8 +1,8 @@
 <?php
 
 namespace App\Http\Controllers\Auth;
-use App\Http\Controllers\Controller;
 
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -14,8 +14,8 @@ class RegisterUserController extends Controller
     public function index(Request $request)
     {
         abort_unless(
-            $request->user()?->is_admin, 
-            403, 
+            $request->user()?->is_admin,
+            403,
             'Unauthorized.'
         );
 
@@ -28,7 +28,7 @@ class RegisterUserController extends Controller
     {
         abort_unless(
             $request->user()->id === $user->id || $request->user()?->is_admin,
-            403, 
+            403,
             'Unauthorized.'
         );
 
@@ -59,8 +59,8 @@ class RegisterUserController extends Controller
     public function update(Request $request, User $user)
     {
         abort_unless(
-            $request->user()->id === $user->id || $request->user()?->is_admin, 
-            403, 
+            $request->user()->id === $user->id || $request->user()?->is_admin,
+            403,
             'You can only update your own account.'
         );
 
@@ -85,8 +85,8 @@ class RegisterUserController extends Controller
     public function destroy(Request $request, User $user)
     {
         abort_unless(
-            $request->user()->id === $user->id || $request->user()?->is_admin, 
-            403, 
+            $request->user()->id === $user->id || $request->user()?->is_admin,
+            403,
             'You can only delete your own account.'
         );
 

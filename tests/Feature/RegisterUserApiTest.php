@@ -36,16 +36,16 @@ class RegisterUserApiTest extends TestCase
                 'name' => 'Jose Pedro',
                 'email' => 'example@gmail.com',
                 'confirm_email' => 'example@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $response->assertCreated()
             ->assertJson([
-                'message' => 'User created successfully'
+                'message' => 'User created successfully',
             ]);
 
         $this->assertDatabaseHas('users', [
-            'email' => 'example@gmail.com'
+            'email' => 'example@gmail.com',
         ]);
     }
 
@@ -57,13 +57,13 @@ class RegisterUserApiTest extends TestCase
                 'name' => 'Jose Pedro',
                 'email' => 'example@gmail',
                 'confirm_email' => 'example@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $firstResponse->assertUnprocessable();
 
         $this->assertDatabaseMissing('users', [
-            'email' => 'example@gmail.com'
+            'email' => 'example@gmail.com',
         ]);
 
         // Beyond max:255
@@ -75,13 +75,13 @@ class RegisterUserApiTest extends TestCase
                         Jose Pedro Jose Pedro Jose Pedro Jose Pedro Jose',
                 'email' => 'secondexample@gmail.com',
                 'confirm_email' => 'secondexample@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $secondResponse->assertUnprocessable();
 
         $this->assertDatabaseMissing('users', [
-            'email' => 'secondExample@gmail.com'
+            'email' => 'secondExample@gmail.com',
         ]);
 
         // Gibberish Email
@@ -90,13 +90,13 @@ class RegisterUserApiTest extends TestCase
                 'name' => 'Jose Pedro',
                 'email' => 'thirdexample@gmail.commmmmm.yahoooo',
                 'confirm_email' => 'thirdexample@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $thirdResponse->assertUnprocessable();
 
         $this->assertDatabaseMissing('users', [
-            'email' => 'thirdexample@gmail.com'
+            'email' => 'thirdexample@gmail.com',
         ]);
     }
 
@@ -107,17 +107,17 @@ class RegisterUserApiTest extends TestCase
                 'name' => 'Jose Pedro',
                 'email' => 'emailone@gmail.com',
                 'confirm_email' => 'emailtwo@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $response->assertUnprocessable();
 
         $this->assertDatabaseMissing('users', [
-            'email' => 'emailtwo@gmail.com'
+            'email' => 'emailtwo@gmail.com',
         ]);
 
         $this->assertDatabaseMissing('users', [
-            'email' => 'emailone@gmail.com'
+            'email' => 'emailone@gmail.com',
         ]);
     }
 
@@ -128,13 +128,13 @@ class RegisterUserApiTest extends TestCase
                 'name' => 'Jose Pedro',
                 'email' => 'existing@gmail.com',
                 'confirm_email' => 'existing@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $firstResponse->assertCreated();
         $this->assertDatabaseHas('users', [
             'name' => 'Jose Pedro',
-            'email' => 'existing@gmail.com'
+            'email' => 'existing@gmail.com',
         ]);
 
         $secondResponse = $this->actingAsGuest()
@@ -142,16 +142,16 @@ class RegisterUserApiTest extends TestCase
                 'name' => 'Pedro Jose',
                 'email' => 'existing@gmail.com',
                 'confirm_email' => 'existing@gmail.com',
-                'password' => Hash::make('password123')
+                'password' => Hash::make('password123'),
             ]);
 
         $secondResponse->assertUnprocessable();
         $this->assertDatabaseMissing('users', [
             'name' => 'Pedro Jose',
-            'email' => 'existing@gmail.com'
+            'email' => 'existing@gmail.com',
         ]);
     }
-    
+
     /**
      * Testcases for GET [ '/api/users' -> ADMIN index() ]
      */
@@ -161,7 +161,7 @@ class RegisterUserApiTest extends TestCase
 
         $response = $this->actingAs($admin)
             ->getJson('/api/users');
-        
+
         $response->assertOk();
     }
 
@@ -171,7 +171,7 @@ class RegisterUserApiTest extends TestCase
 
         $response = $this->actingAs($user)
             ->getJson('/api/users');
-        
+
         $response->assertNotFound();
     }
 
@@ -179,7 +179,7 @@ class RegisterUserApiTest extends TestCase
     {
         $response = $this->actingAsGuest()
             ->getJson('/api/users');
-        
+
         $response->assertNotFound();
     }
 
@@ -214,7 +214,7 @@ class RegisterUserApiTest extends TestCase
 
         $response = $this->actingAs($user1)
             ->getJson("/api/users/{$user2->id}");
-        
+
         $response->assertForbidden();
     }
 
@@ -236,21 +236,21 @@ class RegisterUserApiTest extends TestCase
         $user = $this->createUser();
 
         $admin = $this->createAdmin();
-        
+
         $this->assertDatabaseHas('users', [
-            'email' => $user->email
+            'email' => $user->email,
         ]);
 
         $response = $this->actingAs($admin)
             ->deleteJson("/api/users/{$user->id}");
-        
+
         $response->assertOk()
             ->assertJson([
-                'message' => 'User deleted successfully' 
+                'message' => 'User deleted successfully',
             ]);
 
         $this->assertDatabaseMissing('users', [
-            'email' => $user->email
+            'email' => $user->email,
         ]);
     }
 
@@ -262,15 +262,15 @@ class RegisterUserApiTest extends TestCase
         $user = $this->createUser();
 
         $this->assertDatabaseHas('users', [
-            'email' => $user->email
+            'email' => $user->email,
         ]);
 
         $response = $this->actingAs($user)
             ->deleteJson("/api/users/{$user->id}");
-        
+
         $response->assertOk();
         $this->assertDatabaseMissing('users', [
-            'email' => $user->email
+            'email' => $user->email,
         ]);
     }
 
@@ -280,20 +280,20 @@ class RegisterUserApiTest extends TestCase
         $user2 = $this->createUser();
 
         $this->assertDatabaseHas('users', [
-            'email' => $user1->email
+            'email' => $user1->email,
         ]);
 
         $this->assertDatabaseHas('users', [
-            'email' => $user2->email
+            'email' => $user2->email,
         ]);
 
         $response = $this->actingAs($user2)
             ->deleteJson("/api/users/{$user1->id}");
-        
+
         $response->assertForbidden();
 
         $this->assertDatabaseHas('users', [
-            'email' => $user1->email
+            'email' => $user1->email,
         ]);
     }
 
@@ -302,16 +302,16 @@ class RegisterUserApiTest extends TestCase
         $user = $this->createUser();
 
         $this->assertDatabaseHas('users', [
-            'email' => $user->email
+            'email' => $user->email,
         ]);
 
         $response = $this->actingAsGuest()
             ->deleteJson("/api/users/{$user->id}");
-        
+
         $response->assertUnauthorized();
 
         $this->assertDatabaseHas('users', [
-            'email' => $user->email
+            'email' => $user->email,
         ]);
     }
 }

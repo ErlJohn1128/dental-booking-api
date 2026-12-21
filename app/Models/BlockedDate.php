@@ -12,14 +12,14 @@ class BlockedDate extends Model
     protected $fillable = [
         'date',
         'open_morning',
-        'open_afternoon'
+        'open_afternoon',
     ];
 
     protected function casts(): array
     {
         return [
             'open_morning' => 'boolean',
-            'open_afternoon' => 'boolean'
+            'open_afternoon' => 'boolean',
         ];
     }
 }

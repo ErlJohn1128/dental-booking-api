@@ -1,11 +1,9 @@
 <?php
 
 use App\Http\Controllers\AppointmentController;
-use App\Http\Controllers\BlockedDateController;
-
 use App\Http\Controllers\Auth\RegisterUserController;
 use App\Http\Controllers\Auth\SessionController;
-
+use App\Http\Controllers\BlockedDateController;
 use App\Http\Middleware\AdminUserMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -29,7 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
 // ADMIN ROUTES (Authenticated and isAdmin)
 Route::middleware([AdminUserMiddleware::class])->group(function () {
     Route::get('/users', [RegisterUserController::class, 'index']);
-    
+
     // Blocked Dates
     Route::post('/blocked-dates', [BlockedDateController::class, 'store']);
     Route::get('/blocked-dates/{blockedDate}', [BlockedDateController::class, 'show']);

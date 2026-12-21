@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\AppointmentPurpose;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -27,7 +26,7 @@ class Appointment extends Model
         return [
             'start_time' => 'datetime',
             'end_time' => 'datetime',
-            'contact_consent' => 'boolean'
+            'contact_consent' => 'boolean',
         ];
     }
 }

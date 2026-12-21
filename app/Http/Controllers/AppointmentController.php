@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Appointment;
 use Carbon\Carbon;
-
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +21,7 @@ class AppointmentController extends Controller
     {
         return response()->json([
             'message' => 'All appointments retrieved successfully',
-            'data' => Appointment::all()
+            'data' => Appointment::all(),
         ], 200);
     }
 
@@ -39,7 +38,7 @@ class AppointmentController extends Controller
         ]);
 
         $minutes = self::PURPOSES[$validated['purpose']];
-        
+
         $startTime = Carbon::parse($validated['start_time']);
         $endTime = $startTime->copy()->addMinutes($minutes);
 
@@ -56,7 +55,7 @@ class AppointmentController extends Controller
 
         return response()->json([
             'message' => 'Appointment created successfully!',
-            'data' => $appointment
+            'data' => $appointment,
         ], 201);
     }
 

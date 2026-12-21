@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @use HasFactory<\Database\Factories\AppointmentFactory>
+ */
 class Appointment extends Model
 {
     use HasFactory;
@@ -19,6 +22,7 @@ class Appointment extends Model
         'purpose',
         'concern',
         'status',
+        'reference_code'
     ];
 
     protected function casts(): array

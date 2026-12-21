@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Appointment;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +18,7 @@ class AppointmentController extends Controller
         'other' => 30,
     ];
 
-    public function index()
+    public function index(): JsonResponse
     {
         return response()->json([
             'message' => 'All appointments retrieved successfully',
@@ -25,7 +26,7 @@ class AppointmentController extends Controller
         ], 200);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'start_time' => ['required', 'date'],
@@ -59,7 +60,7 @@ class AppointmentController extends Controller
         ], 201);
     }
 
-    public function show(Appointment $appointment)
+    public function show(Appointment $appointment): JsonResponse
     {
         return response()->json([
             'message' => 'Appointment retrieved successfully',
@@ -67,7 +68,7 @@ class AppointmentController extends Controller
         ], 200);
     }
 
-    public function update(Request $request, Appointment $appointment)
+    public function update(Request $request, Appointment $appointment): JsonResponse
     {
         $validated = $request->validate([
             'start_time' => ['sometimes', 'required', 'date'],
@@ -97,7 +98,7 @@ class AppointmentController extends Controller
         ], 200);
     }
 
-    public function destroy(Appointment $appointment)
+    public function destroy(Appointment $appointment): JsonResponse
     {
         $appointment->delete();
 

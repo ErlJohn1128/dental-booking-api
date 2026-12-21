@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\BlockedDate;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\Rule;
 
 class BlockedDateController extends Controller
 {
-    public function index()
+    public function index(): JsonResponse
     {
         return response()->json([
             'message' => 'All blocked dates retrieved successfully',
@@ -16,7 +17,7 @@ class BlockedDateController extends Controller
         ], 200);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'date' => ['required', 'date', Rule::unique(BlockedDate::class, 'date')],
@@ -41,7 +42,7 @@ class BlockedDateController extends Controller
         ], 201);
     }
 
-    public function show(BlockedDate $blockedDate)
+    public function show(BlockedDate $blockedDate): JsonResponse
     {
         return response()->json([
             'message' => 'Blocked date retrieved successfully',
@@ -49,7 +50,7 @@ class BlockedDateController extends Controller
         ], 200);
     }
 
-    public function update(Request $request, BlockedDate $blockedDate)
+    public function update(Request $request, BlockedDate $blockedDate): JsonResponse
     {
         $validated = $request->validate([
             'date' => ['required', 'date_format:Y-m-d', Rule::unique(BlockedDate::class, 'date')->ignore($blockedDate)],
@@ -74,7 +75,7 @@ class BlockedDateController extends Controller
         ], 200);
     }
 
-    public function destroy(BlockedDate $blockedDate)
+    public function destroy(BlockedDate $blockedDate): JsonResponse
     {
         $blockedDate->delete();
 

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -11,7 +13,7 @@ use Illuminate\Validation\Rules\Password;
 
 class RegisterUserController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): JsonResponse
     {
         abort_unless(
             $request->user()?->is_admin,
@@ -24,7 +26,7 @@ class RegisterUserController extends Controller
         return response()->json($users, 200);
     }
 
-    public function show(Request $request, User $user)
+    public function show(Request $request, User $user): JsonResponse
     {
         abort_unless(
             $request->user()->id === $user->id || $request->user()?->is_admin,
@@ -35,7 +37,7 @@ class RegisterUserController extends Controller
         return response()->json($user, 200);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -56,7 +58,7 @@ class RegisterUserController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, User $user)
+    public function update(Request $request, User $user): JsonResponse
     {
         abort_unless(
             $request->user()->id === $user->id || $request->user()?->is_admin,
@@ -82,7 +84,7 @@ class RegisterUserController extends Controller
         ], 200);
     }
 
-    public function destroy(Request $request, User $user)
+    public function destroy(Request $request, User $user): JsonResponse
     {
         abort_unless(
             $request->user()->id === $user->id || $request->user()?->is_admin,

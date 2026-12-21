@@ -26,6 +26,7 @@ return new class extends Migration
             $table->text('concern')->nullable();
 
             $table->string('status')->default('pending');
+            $table->string('reference_code');
             $table->timestamps();
 
             $table->index(['start_time', 'status']);

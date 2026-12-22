@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Appointment;
+use App\Models\BlockedDate;
+
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+
 
 class AppointmentController extends Controller
 {
@@ -29,7 +33,7 @@ class AppointmentController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'start_time' => ['required', 'date'],
+            'start_time' => ['required', 'date', 'after:now'],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'required_without:phone', 'string', 'email', 'max:255'],
             'phone' => ['nullable', 'required_without:email', 'string', 'max:20'],
@@ -38,10 +42,32 @@ class AppointmentController extends Controller
             'concern' => ['nullable', 'string'],
         ]);
 
+        $dateTime = Carbon::parse($validated['start_time']);
+        $date = $dateTime->format('Y-m-d');
+        $time = $dateTime->format('H:i');
+
+        if (BlockedDate::where('date', $date)->exists()) {
+            return response()->json([
+                'message' => 'The selected date is a day off.',
+            ], 422);
+        }
+
+        if ($time < '08:00' || $time > '16:30') {
+            return response()->json([
+                'message' => 'The selected time is beyond operating hours.',
+            ], 422);
+        }
+        
         $minutes = self::PURPOSES[$validated['purpose']];
 
         $startTime = Carbon::parse($validated['start_time']);
         $endTime = $startTime->copy()->addMinutes($minutes);
+
+        // Generates reference_code
+        do {
+            $letters = substr(preg_replace('/[^A-Z]/', '', strtoupper(Str::random(20))), 0, 10);
+            $referenceCode = now()->format('Y-m-d') . '-' . $letters;
+        } while (Appointment::where('reference_code', $referenceCode)->exists());
 
         $appointment = Appointment::create([
             'start_time' => $startTime,
@@ -51,6 +77,7 @@ class AppointmentController extends Controller
             'phone' => $validated['phone'] ?? null,
             'contact_consent' => $validated['contact_consent'],
             'purpose' => $validated['purpose'],
+            'reference_code' => $referenceCode,
             'concern' => $validated['concern'] ?? null,
         ]);
 

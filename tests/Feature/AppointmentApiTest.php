@@ -3,7 +3,6 @@
 use App\Models\Appointment;
 use App\Models\BlockedDate;
 use App\Models\User;
-
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase;
 
@@ -45,7 +44,6 @@ class AppointmentApiTest extends TestCase
         ];
     }
 
-
     public function test_public_can_store_appointment()
     {
         // Guest
@@ -58,10 +56,8 @@ class AppointmentApiTest extends TestCase
                 'concern' => 'I wanna know how much it would cost to fix my tooth. 
                             Hoping for the doctor to see what inside.',
                 'start_time' => now()->addDay()->format('Y-m-d 08:00'),
-                'contact_consent' => true
+                'contact_consent' => true,
             ]);
-        
-           
 
         // User
         $user = $this->createUser();
@@ -75,7 +71,7 @@ class AppointmentApiTest extends TestCase
                 'concern' => 'I wanna know how much it would cost to fix my tooth. 
                             Hoping for the doctor to see what inside.',
                 'start_time' => now()->addDays(2)->format('Y-m-d 08:00'),
-                'contact_consent' => true
+                'contact_consent' => true,
             ]);
 
         // Admin
@@ -90,27 +86,27 @@ class AppointmentApiTest extends TestCase
                 'concern' => 'I wanna know how much it would cost to fix my tooth. 
                             Hoping for the doctor to see what inside.',
                 'start_time' => now()->addDays(3)->format('Y-m-d 08:00'),
-                'contact_consent' => true
+                'contact_consent' => true,
             ]);
-        
+
         $first->assertCreated();
         $second->assertCreated();
         $third->assertCreated();
 
         $this->assertDatabaseHas('appointments', [
-                'name' => 'Pedro Jose',
-                'email' => 'example1@gmail.com'
-            ]);
+            'name' => 'Pedro Jose',
+            'email' => 'example1@gmail.com',
+        ]);
 
         $this->assertDatabaseHas('appointments', [
-                'name' => 'Pedro Jose',
-                'email' => 'example2@gmail.com'
-            ]);
+            'name' => 'Pedro Jose',
+            'email' => 'example2@gmail.com',
+        ]);
 
         $this->assertDatabaseHas('appointments', [
-                'name' => 'Pedro Jose',
-                'email' => 'example3@gmail.com'
-            ]);
+            'name' => 'Pedro Jose',
+            'email' => 'example3@gmail.com',
+        ]);
     }
 
     public function test_public_cannot_store_invalid_appointment()
@@ -118,14 +114,13 @@ class AppointmentApiTest extends TestCase
         // Beyond Max
         $firstResponse = $this->actingAsGuest()
             ->postJson('/api/appointments', [
-            'name' => 'Pedro Jose One',
-            'phone' => '09XXXXXXXX',
-            'email' => 'example1@gmail.com',
-            'purpose' => 'consultation',
-            'start_time' => now()->addDay()->format('Y-m-d 08:00'),
-            'contact_consent' => true,    
-            'concern' => 
-            'I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what inside. 
+                'name' => 'Pedro Jose One',
+                'phone' => '09XXXXXXXX',
+                'email' => 'example1@gmail.com',
+                'purpose' => 'consultation',
+                'start_time' => now()->addDay()->format('Y-m-d 08:00'),
+                'contact_consent' => true,
+                'concern' => 'I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what inside. 
             I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.
             I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.
             I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.
@@ -135,13 +130,13 @@ class AppointmentApiTest extends TestCase
             I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.
             I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.
             I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.
-            I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.'
-        ]);
+            I wanna know how much it would cost to fix my tooth. Hoping for the doctor to see what is inside.',
+            ]);
 
         $firstResponse->assertUnprocessable();
         $this->assertDatabaseMissing('appointments', [
             'name' => 'Pedro Jose One',
-            'email' => 'example1@gmail.com'
+            'email' => 'example1@gmail.com',
         ]);
 
         // Missing Details
@@ -153,13 +148,13 @@ class AppointmentApiTest extends TestCase
                 'concern' => 'I wanna know how much it would cost to fix my tooth. 
                             Hoping for the doctor to see what inside.',
                 'start_time' => now()->addDays(2)->format('Y-m-d 08:00'),
-                'contact_consent' => true,   
+                'contact_consent' => true,
             ]);
 
         $secondResponse->assertUnprocessable();
         $this->assertDatabaseMissing('appointments', [
             'name' => 'Pedro Jose Two',
-            'email' => 'example2@gmail.com'
+            'email' => 'example2@gmail.com',
         ]);
 
         // Unaccounted Purpose
@@ -172,17 +167,17 @@ class AppointmentApiTest extends TestCase
                 'concern' => 'I wanna know how much it would cost to fix my tooth. 
                             Hoping for the doctor to see what inside.',
                 'start_time' => now()->addDays(2)->format('Y-m-d 08:00'),
-                'contact_consent' => true,   
+                'contact_consent' => true,
             ]);
 
         $secondResponse->assertUnprocessable();
         $this->assertDatabaseMissing('appointments', [
             'name' => 'Pedro Jose Three',
-            'email' => 'example3@gmail.com'
+            'email' => 'example3@gmail.com',
         ]);
 
     }
-    
+
     public function test_public_cannot_store_appointment_with_false_contact_consent()
     {
         $validPayload = $this->validPayload();
@@ -193,10 +188,10 @@ class AppointmentApiTest extends TestCase
 
         $response->assertUnprocessable()
             ->assertJson(['message' => 'Please agree to be contacted to continue']);
-        
+
         $this->assertDatabaseMissing('appointments', [
             'name' => $validPayload['name'],
-            'email' => $validPayload['email']
+            'email' => $validPayload['email'],
         ]);
     }
 
@@ -205,7 +200,7 @@ class AppointmentApiTest extends TestCase
         $phoneDate = now()->addDays(2)->format('Y-m-d 13:00:00');
         $withPhoneOnly = $this->validPayload();
         $withPhoneOnly['start_time'] = $phoneDate;
-        
+
         // Remove Email
         unset($withPhoneOnly['email']);
 
@@ -218,7 +213,7 @@ class AppointmentApiTest extends TestCase
 
         $phoneOnly = $this->actingAsGuest()
             ->postJson('/api/appointments', $withPhoneOnly);
-        
+
         $emailOnly = $this->actingAsGuest()
             ->postJson('/api/appointments', $withEmailOnly);
 
@@ -226,11 +221,11 @@ class AppointmentApiTest extends TestCase
         $emailOnly->assertCreated();
 
         $this->assertDatabaseHas('appointments', [
-            'start_time' => $phoneDate
+            'start_time' => $phoneDate,
         ]);
 
         $this->assertDatabaseHas('appointments', [
-            'start_time' => $emailDate
+            'start_time' => $emailDate,
         ]);
 
         $this->assertDatabaseCount('appointments', 2);
@@ -245,11 +240,11 @@ class AppointmentApiTest extends TestCase
 
         $response = $this->actingAsGuest()
             ->postJson('/api/appointments', $validPayload);
-        
+
         $response->assertUnprocessable();
         $this->assertDatabaseMissing('appointments', [
             'name' => $validPayload['name'],
-            'start_time' => $validPayload['start_time']
+            'start_time' => $validPayload['start_time'],
         ]);
     }
 
@@ -264,13 +259,13 @@ class AppointmentApiTest extends TestCase
 
         $response = $this->actingAsGuest()
             ->postJson('/api/appointments', $validPayload);
-        
+
         $response->assertUnprocessable()
             ->assertJson(['message' => 'The selected date is a day off']);
 
         $this->assertDatabaseMissing('appointments', [
             'name' => $validPayload['name'],
-            'start_time' => $validPayload['start_time']
+            'start_time' => $validPayload['start_time'],
         ]);
     }
 
@@ -281,10 +276,10 @@ class AppointmentApiTest extends TestCase
 
         $appointmentOne['start_time'] = now()->addDay()->format('Y-m-d 07:00:00');
         $appointmentTwo['start_time'] = now()->addDays(2)->format('Y-m-d 16:31:00');
-        
+
         $responseOne = $this->actingAsGuest()
             ->postJson('/api/appointments', $appointmentOne);
-        
+
         $responseOne->assertUnprocessable()
             ->assertJson(['message' => 'The selected time is beyond operating hours']);
 
@@ -335,10 +330,11 @@ class AppointmentApiTest extends TestCase
 
         $response = $this->actingAsGuest()
             ->postJson('/api/appointments', $validPayload);
-        
+
         $response->assertUnprocessable()
             ->assertJson(['message' => 'The purpose and selected time conflicts with the operating hours']);
     }
+
     public function test_public_cannot_store_appointment_in_the_past()
     {
         $validPayload = $this->validPayload();
@@ -387,7 +383,7 @@ class AppointmentApiTest extends TestCase
 
         $referenceCode = $response->json('data.reference_code');
         $this->assertNotEmpty($referenceCode);
-        $this->assertStringStartsWith(now()->format('Y-m-d') . '-', $referenceCode);
+        $this->assertStringStartsWith(now()->format('Y-m-d').'-', $referenceCode);
     }
 
     // For index

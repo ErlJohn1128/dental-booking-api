@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\BlockedDateFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * @use HasFactory<\Database\Factories\BlockedDateFactory>
- */
 class BlockedDate extends Model
 {
+    /** @use HasFactory<BlockedDateFactory> */
     use HasFactory;
 
     protected $fillable = [

@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\AppointmentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * @use HasFactory<\Database\Factories\AppointmentFactory>
- */
 class Appointment extends Model
 {
+    /** @use HasFactory<AppointmentFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -22,7 +21,7 @@ class Appointment extends Model
         'purpose',
         'concern',
         'status',
-        'reference_code'
+        'reference_code',
     ];
 
     protected function casts(): array

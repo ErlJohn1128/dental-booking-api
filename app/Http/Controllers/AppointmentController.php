@@ -4,11 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Appointment;
 use App\Models\BlockedDate;
-
 use Carbon\Carbon;
-use Illuminate\Support\Str;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AppointmentController extends Controller
@@ -42,9 +41,9 @@ class AppointmentController extends Controller
         ]);
 
         // Checkpoint 1: If the contact consert is false
-        if (!$validated['contact_consent']) {
+        if (! $validated['contact_consent']) {
             return response()->json([
-                'message' => 'Please agree to be contacted to continue'
+                'message' => 'Please agree to be contacted to continue',
             ], 422);
         }
 
@@ -91,7 +90,7 @@ class AppointmentController extends Controller
         // Generates reference_code
         do {
             $letters = substr(preg_replace('/[^A-Z]/', '', strtoupper(Str::random(20))), 0, 10);
-            $referenceCode = now()->format('Y-m-d') . '-' . $letters;
+            $referenceCode = now()->format('Y-m-d').'-'.$letters;
         } while (Appointment::where('reference_code', $referenceCode)->exists());
 
         $appointment = Appointment::create([
@@ -123,7 +122,7 @@ class AppointmentController extends Controller
     public function update(Request $request, Appointment $appointment): JsonResponse
     {
         $statuses = [
-            'pending', 'denied', 'approved', 'completed', 'cancelled'
+            'pending', 'denied', 'approved', 'completed', 'cancelled',
         ];
 
         $validated = $request->validate([

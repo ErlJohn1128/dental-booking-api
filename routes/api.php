@@ -16,8 +16,7 @@ Route::post('/appointments', [AppointmentController::class, 'store']);
 Route::get('/appointments/codes', [StatusController::class, 'show']);
 
 // USER ROUTES
-Route::middleware('auth:sanctum')->group(function () 
-{
+Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/logout', [SessionController::class, 'destroy']);
 
     // User profile management (Ownership is Checked)
@@ -27,8 +26,7 @@ Route::middleware('auth:sanctum')->group(function ()
 });
 
 // ADMIN ROUTES (Authenticated and isAdmin)
-Route::middleware([AdminUserMiddleware::class])->group(function () 
-{
+Route::middleware([AdminUserMiddleware::class])->group(function () {
     Route::get('/users', [RegisterUserController::class, 'index']);
 
     // Blocked Dates

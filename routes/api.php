@@ -4,6 +4,7 @@ use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\Auth\RegisterUserController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\BlockedDateController;
+use App\Http\Controllers\StatusController;
 use App\Http\Middleware\AdminUserMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -12,10 +13,11 @@ Route::post('/register', [RegisterUserController::class, 'store']);
 Route::post('/login', [SessionController::class, 'store']);
 Route::get('/blocked-dates', [BlockedDateController::class, 'index']);
 Route::post('/appointments', [AppointmentController::class, 'store']);
+Route::get('/appointments/codes', [StatusController::class, 'show']);
 
 // USER ROUTES
-Route::middleware('auth:sanctum')->group(function () {
-
+Route::middleware('auth:sanctum')->group(function () 
+{
     Route::delete('/logout', [SessionController::class, 'destroy']);
 
     // User profile management (Ownership is Checked)
@@ -25,7 +27,8 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 // ADMIN ROUTES (Authenticated and isAdmin)
-Route::middleware([AdminUserMiddleware::class])->group(function () {
+Route::middleware([AdminUserMiddleware::class])->group(function () 
+{
     Route::get('/users', [RegisterUserController::class, 'index']);
 
     // Blocked Dates
@@ -39,4 +42,7 @@ Route::middleware([AdminUserMiddleware::class])->group(function () {
     Route::get('/appointments/{appointment}', [AppointmentController::class, 'show']);
     Route::patch('/appointments/{appointment}', [AppointmentController::class, 'update']);
     Route::delete('/appointments/{appointment}', [AppointmentController::class, 'destroy']);
+
+    // Appointment Status
+    Route::patch('/appointments/codes/${appointment}', [StatusController::class, 'update']);
 });

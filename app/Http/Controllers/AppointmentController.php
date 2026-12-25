@@ -11,7 +11,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-
 class AppointmentController extends Controller
 {
     private const PURPOSES = [
@@ -39,29 +38,55 @@ class AppointmentController extends Controller
             'phone' => ['nullable', 'required_without:email', 'string', 'max:20'],
             'contact_consent' => ['required', 'boolean'],
             'purpose' => ['required', 'string', Rule::in(array_keys(self::PURPOSES))],
-            'concern' => ['nullable', 'string'],
+            'concern' => ['nullable', 'string', 'max:510'],
         ]);
 
-        $dateTime = Carbon::parse($validated['start_time']);
-        $date = $dateTime->format('Y-m-d');
-        $time = $dateTime->format('H:i');
-
-        if (BlockedDate::where('date', $date)->exists()) {
+        // Checkpoint 1: If the contact consert is false
+        if (!$validated['contact_consent']) {
             return response()->json([
-                'message' => 'The selected date is a day off.',
+                'message' => 'Please agree to be contacted to continue'
             ], 422);
         }
 
-        if ($time < '08:00' || $time > '16:30') {
-            return response()->json([
-                'message' => 'The selected time is beyond operating hours.',
-            ], 422);
-        }
-        
         $minutes = self::PURPOSES[$validated['purpose']];
 
         $startTime = Carbon::parse($validated['start_time']);
         $endTime = $startTime->copy()->addMinutes($minutes);
+
+        $date = $startTime->format('Y-m-d');
+        $start = $startTime->format('H:i');
+        $end = $endTime->format('H:i');
+
+        // Checkpoint 2: If the contact consert is false
+        if (BlockedDate::where('date', $date)->exists()) {
+            return response()->json([
+                'message' => 'The selected date is a day off',
+            ], 422);
+        }
+
+        // Checkpoint 3: If the START time is outside operating hours (08:00 - 17:00)
+        if ($start < '08:00' || $start > '16:30') {
+            return response()->json([
+                'message' => 'The selected time is beyond operating hours',
+            ], 422);
+        }
+
+        // Checkpoint 4: If the START time is during lunch break (12:00 - 13:00)
+        if ($start >= '12:00' && $start < '13:00') {
+            return response()->json([
+                'message' => 'The selected time is lunch break',
+            ], 422);
+        }
+
+        // Checkpoint 5: If the appointment FINISHES during lunch break or after 17:00
+        $overlapsLunch = $start < '12:00' && $end > '12:00';
+        $pastClosing = $end > '17:00';
+
+        if ($overlapsLunch || $pastClosing) {
+            return response()->json([
+                'message' => 'The purpose and selected time conflicts with the operating hours',
+            ], 422);
+        }
 
         // Generates reference_code
         do {
@@ -97,15 +122,19 @@ class AppointmentController extends Controller
 
     public function update(Request $request, Appointment $appointment): JsonResponse
     {
+        $statuses = [
+            'pending', 'denied', 'approved', 'completed', 'cancelled'
+        ];
+
         $validated = $request->validate([
             'start_time' => ['sometimes', 'required', 'date'],
             'name' => ['sometimes', 'required', 'string', 'max:255'],
-            'email' => ['nullable', 'string', 'email', 'max:255'],
+            'email' => ['nullable', 'string', 'email', 'max:510'],
             'phone' => ['nullable', 'string', 'max:20'],
             'contact_consent' => ['sometimes', 'required', 'boolean'],
             'purpose' => ['sometimes', 'required', 'string', Rule::in(array_keys(self::PURPOSES))],
             'concern' => ['nullable', 'string'],
-            'status' => ['sometimes', 'required', 'string', Rule::in(['pending', 'confirmed', 'completed', 'cancelled'])],
+            'status' => ['sometimes', 'required', 'string', Rule::in($statuses)],
         ]);
 
         // Recalculate end_time if start_time or purpose was changed

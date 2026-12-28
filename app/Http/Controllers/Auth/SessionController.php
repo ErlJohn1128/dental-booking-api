@@ -21,7 +21,7 @@ class SessionController extends Controller
                 'message' => 'Invalid credentials.',
             ], 401);
         }
-       
+
         return response()->json([
             'message' => 'Login successful',
         ], 200);

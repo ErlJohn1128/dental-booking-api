@@ -9,7 +9,7 @@ use App\Http\Middleware\AdminUserMiddleware;
 use Illuminate\Support\Facades\Route;
 
 // PUBLIC ROUTES (No login required)
-Route::get('/', function() {
+Route::get('/', function () {
     return response()->json(200);
 });
 

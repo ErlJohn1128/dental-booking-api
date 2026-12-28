@@ -5,9 +5,7 @@ namespace Tests\Feature;
 use App\Models\Appointment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
-use function Pest\Laravel\actingAs;
 
 class StatusApiTest extends TestCase
 {
@@ -29,7 +27,6 @@ class StatusApiTest extends TestCase
             'reference_code' => '2026-12-28-ABCDEFGHIJ',
             'status' => 'pending',
         ]);
-
 
         $response = $this->getJson("/api/appointments/codes?reference_code={$appointment->reference_code}");
 

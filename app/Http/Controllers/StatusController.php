@@ -30,7 +30,7 @@ class StatusController extends Controller
     {
         $reference_code = $request->query('reference_code');
 
-        $appointment = Appointment::findOrFail('reference_code', $reference_code);
+        $appointment = Appointment::where('reference_code', $reference_code)->firstOrFail();
 
         return response()->json([
             'message' => 'Appointment retrieved successfully!',

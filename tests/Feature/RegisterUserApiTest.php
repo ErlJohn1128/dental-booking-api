@@ -35,7 +35,7 @@ class RegisterUserApiTest extends TestCase
             ->postJson('/api/register', [
                 'name' => 'Jose Pedro',
                 'email' => 'example@gmail.com',
-                'confirm_email' => 'example@gmail.com',
+                'confirm-email' => 'example@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 
@@ -43,7 +43,6 @@ class RegisterUserApiTest extends TestCase
             ->assertJson([
                 'message' => 'User created successfully',
             ]);
-
         $this->assertDatabaseHas('users', [
             'email' => 'example@gmail.com',
         ]);
@@ -56,7 +55,7 @@ class RegisterUserApiTest extends TestCase
             ->postJson('/api/register', [
                 'name' => 'Jose Pedro',
                 'email' => 'example@gmail',
-                'confirm_email' => 'example@gmail.com',
+                'confirm-email' => 'example@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 
@@ -74,7 +73,7 @@ class RegisterUserApiTest extends TestCase
                         Pedro Jose Pedro Jose Pedro Jose Pedro Jose Pedro 
                         Jose Pedro Jose Pedro Jose Pedro Jose Pedro Jose',
                 'email' => 'secondexample@gmail.com',
-                'confirm_email' => 'secondexample@gmail.com',
+                'confirm-email' => 'secondexample@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 
@@ -89,7 +88,7 @@ class RegisterUserApiTest extends TestCase
             ->postJson('/api/register', [
                 'name' => 'Jose Pedro',
                 'email' => 'thirdexample@gmail.commmmmm.yahoooo',
-                'confirm_email' => 'thirdexample@gmail.com',
+                'confirm-email' => 'thirdexample@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 
@@ -106,7 +105,7 @@ class RegisterUserApiTest extends TestCase
             ->postJson('/api/register', [
                 'name' => 'Jose Pedro',
                 'email' => 'emailone@gmail.com',
-                'confirm_email' => 'emailtwo@gmail.com',
+                'confirm-email' => 'emailtwo@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 
@@ -127,7 +126,7 @@ class RegisterUserApiTest extends TestCase
             ->postJson('/api/register', [
                 'name' => 'Jose Pedro',
                 'email' => 'existing@gmail.com',
-                'confirm_email' => 'existing@gmail.com',
+                'confirm-email' => 'existing@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 
@@ -141,7 +140,7 @@ class RegisterUserApiTest extends TestCase
             ->postJson('/api/register', [
                 'name' => 'Pedro Jose',
                 'email' => 'existing@gmail.com',
-                'confirm_email' => 'existing@gmail.com',
+                'confirm-email' => 'existing@gmail.com',
                 'password' => Hash::make('password123'),
             ]);
 

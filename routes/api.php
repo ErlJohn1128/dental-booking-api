@@ -9,6 +9,10 @@ use App\Http\Middleware\AdminUserMiddleware;
 use Illuminate\Support\Facades\Route;
 
 // PUBLIC ROUTES (No login required)
+Route::get('/', function() {
+    return response()->json(200);
+});
+
 Route::post('/register', [RegisterUserController::class, 'store']);
 Route::post('/login', [SessionController::class, 'store']);
 Route::get('/blocked-dates', [BlockedDateController::class, 'index']);
@@ -42,5 +46,5 @@ Route::middleware([AdminUserMiddleware::class])->group(function () {
     Route::delete('/appointments/{appointment}', [AppointmentController::class, 'destroy']);
 
     // Appointment Status
-    Route::patch('/appointments/codes/${appointment}', [StatusController::class, 'update']);
+    Route::patch('/appointments/codes/{appointment}', [StatusController::class, 'update']);
 });
